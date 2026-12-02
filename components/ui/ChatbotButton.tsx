@@ -1,8 +1,11 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { X, Send, Loader2 } from 'lucide-react';
+
+// Batas maksimal panjang pesan pengguna (harus sama dengan batas di server)
+const MAX_MESSAGE_LENGTH = 500;
 
 interface ChatMessage {
   id: string;
@@ -70,6 +73,19 @@ export const ChatbotButton: React.FC = () => {
     const query = (textToSend || inputText).trim();
     if (!query || isAiTyping) return;
 
+    // Tolak pesan di client dengan kalimat ramah jika melebihi 500 karakter
+    if (query.length > MAX_MESSAGE_LENGTH) {
+      setMessages(prev => [
+        ...prev,
+        {
+          id: Date.now().toString(),
+          sender: 'ai',
+          text: `Maaf, pesan terlalu panjang (${query.length} karakter). Maksimal ${MAX_MESSAGE_LENGTH} karakter ya, silakan persingkat pertanyaan kamu.`
+        }
+      ]);
+      return;
+    }
+
     const userMsg: ChatMessage = {
       id: Date.now().toString(),
       sender: 'user',
@@ -93,7 +109,21 @@ export const ChatbotButton: React.FC = () => {
       });
 
       if (!response.ok) {
-        throw new Error('Gagal menghubungi asisten AI');
+        // Tampilkan pesan ramah dari server (misalnya saat melebihi batas karakter atau rate limit)
+        const errorData = await response.json().catch(() => null);
+        const friendlyError =
+          errorData && typeof errorData.error === 'string'
+            ? errorData.error
+            : 'Maaf, asisten AI sedang tidak dapat merespons. Silakan coba sesaat lagi.';
+        setMessages(prev => [
+          ...prev,
+          {
+            id: (Date.now() + 1).toString(),
+            sender: 'ai',
+            text: friendlyError
+          }
+        ]);
+        return;
       }
 
       const data = await response.json();
@@ -352,6 +382,7 @@ export const ChatbotButton: React.FC = () => {
                   type="text"
                   value={inputText}
                   onChange={e => setInputText(e.target.value)}
+                  maxLength={MAX_MESSAGE_LENGTH}
                   placeholder={isAiTyping ? 'AI sedang merespons...' : 'Tanya sesuatu...'}
                   disabled={isAiTyping}
                   className="flex-1 bg-slate-100 dark:bg-slate-800 rounded-xl px-4 py-2 sm:py-2.5 border border-slate-200/90 dark:border-slate-700 focus:border-slate-400 outline-none text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors disabled:opacity-60"

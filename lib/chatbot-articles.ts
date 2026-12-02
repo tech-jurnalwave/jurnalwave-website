@@ -1,0 +1,99 @@
+import { prisma } from '@/lib/prisma'
+
+// Daftar kata umum (stopword) bahasa Indonesia yang diabaikan saat mengambil kata kunci
+const STOPWORDS = new Set([
+  'yang', 'dan', 'di', 'ke', 'dari', 'ini', 'itu', 'untuk', 'dengan', 'atau',
+  'pada', 'ada', 'apa', 'saja', 'tentang', 'bagaimana', 'apakah', 'berapa',
+  'dimana', 'mana', 'siapa', 'kapan', 'kenapa', 'mengapa', 'bisa', 'mau',
+  'cari', 'tolong', 'dong', 'ya', 'nih', 'sih', 'kak', 'min', 'info',
+  'berita', 'artikel', 'terbaru', 'hari', 'jurnalwave'
+])
+
+export interface ChatbotArticleSummary {
+  id: string
+  title: string
+  slug: string
+  excerpt: string
+  category: string
+}
+
+/**
+ * Mengambil kata kunci sederhana dari pertanyaan pengguna.
+ * Menghapus tanda baca, kata terlalu pendek (< 3 huruf), dan stopword umum.
+ */
+export function extractKeywords(query: string): string[] {
+  const cleaned = query
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter((word) => word.length >= 3 && !STOPWORDS.has(word))
+
+  // Hilangkan duplikat dan batasi maksimal 5 kata kunci agar query tetap ringan
+  return Array.from(new Set(cleaned)).slice(0, 5)
+}
+
+/**
+ * Mencari maksimal 5 artikel terbit yang relevan dengan kata kunci pertanyaan
+ * melalui pencocokan Prisma `contains` pada judul, excerpt, dan kategori.
+ * Jika tidak ada yang cocok, fallback mengambil 3 artikel terbit terbaru.
+ */
+export async function searchRelevantArticles(
+  query: string
+): Promise<ChatbotArticleSummary[]> {
+  const keywords = extractKeywords(query)
+
+  // Filter status terbit dievaluasi dengan waktu saat fungsi dipanggil
+  const publishedFilter = {
+    OR: [
+      { status: 'published' },
+      {
+        AND: [
+          { status: 'scheduled' },
+          { scheduledAt: { lte: new Date() } }
+        ]
+      }
+    ]
+  }
+
+  // Jika ada kata kunci, cari artikel yang cocok di title, excerpt, atau category
+  if (keywords.length > 0) {
+    const keywordConditions = keywords.flatMap((kw) => [
+      { title: { contains: kw, mode: 'insensitive' as const } },
+      { excerpt: { contains: kw, mode: 'insensitive' as const } },
+      { category: { contains: kw, mode: 'insensitive' as const } }
+    ])
+
+    const matchedArticles = await prisma.article.findMany({
+      where: {
+        AND: [publishedFilter, { OR: keywordConditions }]
+      },
+      select: {
+        id: true,
+        title: true,
+        slug: true,
+        excerpt: true,
+        category: true
+      },
+      orderBy: { createdAt: 'desc' },
+      take: 5
+    })
+
+    if (matchedArticles.length > 0) {
+      return matchedArticles
+    }
+  }
+
+  // Fallback: jika tidak ada kata kunci atau tidak ada yang cocok, ambil 3 artikel terbaru
+  return prisma.article.findMany({
+    where: publishedFilter,
+    select: {
+      id: true,
+      title: true,
+      slug: true,
+      excerpt: true,
+      category: true
+    },
+    orderBy: { createdAt: 'desc' },
+    take: 3
+  })
+}
