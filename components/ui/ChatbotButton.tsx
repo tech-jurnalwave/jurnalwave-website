@@ -404,6 +404,10 @@ export const ChatbotButton: React.FC = () => {
                   )}
                 </button>
               </form>
+              {/* Catatan singkat bahwa respons AI bisa keliru dan pengingat privasi */}
+              <p className="mt-1.5 text-[11px] text-slate-400 dark:text-slate-500 text-center">
+                Dijawab oleh AI dan bisa keliru. Jangan bagikan data pribadi.
+              </p>
             </div>
           </div>
         </>

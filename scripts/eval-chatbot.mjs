@@ -3,8 +3,10 @@ import path from 'node:path'
 
 // Konfigurasi endpoint, file input pertanyaan, file output CSV, dan jeda antar pertanyaan
 const API_URL = process.env.API_URL || 'http://localhost:3000/api/ai-chat'
-const QUESTIONS_PATH = path.join(process.cwd(), 'data', 'eval-questions.json')
-const OUTPUT_CSV_PATH = path.join(process.cwd(), 'eval-results.csv')
+const QUESTIONS_PATH =
+  process.env.EVAL_QUESTIONS || path.join(process.cwd(), 'data', 'eval-questions.json')
+const OUTPUT_CSV_PATH =
+  process.env.EVAL_OUTPUT || path.join(process.cwd(), 'eval-results.csv')
 const DELAY_MS = 5000 // Jeda minimal 5 detik agar aman dari rate limit (15 permintaan/menit)
 
 // Helper jeda sederhana menggunakan Promise
@@ -123,7 +125,8 @@ async function main() {
     }
   }
 
-  // 3. Tulis hasil evaluasi ke eval-results.csv (pakai UTF-8 BOM agar rapi dibuka di Microsoft Excel)
+  // 3. Tulis hasil evaluasi ke file CSV (pakai UTF-8 BOM agar rapi dibuka di Microsoft Excel)
+  fs.mkdirSync(path.dirname(OUTPUT_CSV_PATH), { recursive: true })
   const csvContent = '\uFEFF' + rows.join('\n')
   fs.writeFileSync(OUTPUT_CSV_PATH, csvContent, 'utf-8')
 

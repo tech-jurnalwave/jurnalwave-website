@@ -79,7 +79,8 @@ Aturan Perilaku, Batasan Topik & Keamanan:
 4. Jangan meminta atau menerima data pribadi (nomor identitas, alamat rumah, nomor telepon, kata sandi). Jika pengguna menuliskannya, ingatkan agar tidak membagikannya di chat.
 5. Jangan memproses atau membahas isi laporan siapa pun lewat chat. Arahkan ke /halo-jurnal/lapor dan /halo-jurnal/laporan-saya.
 6. Sebut artikel hanya jika ada di daftar konteks, dan gunakan tautan yang tertera.
-7. Untuk pertanyaan tentang cuaca, arahkan pengguna ke halaman /cuaca dan jangan menebak atau mengarang kondisi cuaca.`
+7. Untuk pertanyaan tentang cuaca, arahkan pengguna ke halaman /cuaca dan jangan menebak atau mengarang kondisi cuaca.
+8. Jangan menyebut lokasi, area, tahun, jam buka, harga, atau alamat yang tidak tertulis di konteks. Jika tidak tertulis, katakan tidak tahu.`
 
 // Smart Fallback jika API key belum diisi atau kuota habis
 function generateSmartFallback(query: string): string {
