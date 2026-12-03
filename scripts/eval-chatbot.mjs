@@ -43,7 +43,8 @@ async function main() {
     'status HTTP',
     'waktu respons (ms)',
     'tanggal',
-    'nama model'
+    'nama model',
+    'finishReason'
   ]
   const rows = [headers.map(escapeCsv).join(',')]
 
@@ -57,6 +58,7 @@ async function main() {
     let source = ''
     let statusHttp = ''
     let namaModel = ''
+    let finishReason = ''
 
     try {
       const response = await fetch(API_URL, {
@@ -77,15 +79,18 @@ async function main() {
         jawaban = data.reply || ''
         source = data.source || ''
         namaModel = data.model || (source === 'gemini' ? 'gemini-flash-lite-latest' : source)
+        finishReason = data.finishReason || '-'
       } else {
         jawaban = data.error || data.reply || `HTTP ${response.status}`
         source = data.source || 'error'
         namaModel = data.model || '-'
+        finishReason = data.finishReason || '-'
       }
     } catch (error) {
       statusHttp = 'NETWORK_ERROR'
       source = 'error'
       namaModel = '-'
+      finishReason = '-'
       jawaban = error instanceof Error ? error.message : String(error)
     }
 
@@ -101,14 +106,15 @@ async function main() {
         statusHttp,
         waktuResponsMs,
         tanggal,
-        namaModel
+        namaModel,
+        finishReason
       ]
         .map(escapeCsv)
         .join(',')
     )
 
     console.log(
-      `[${i + 1}/${questions.length}] #${item.id} (${item.kategori}) -> HTTP ${statusHttp} | ${source} | ${waktuResponsMs} ms`
+      `[${i + 1}/${questions.length}] #${item.id} (${item.kategori}) -> HTTP ${statusHttp} | ${source} | ${finishReason} | ${waktuResponsMs} ms`
     )
 
     // Tunggu minimal 5 detik sebelum pertanyaan berikutnya

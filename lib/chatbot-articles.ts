@@ -1,5 +1,8 @@
 import { prisma } from '@/lib/prisma'
 
+// Batas waktu maksimal (3 detik) untuk pencarian artikel agar chat tidak tertahan saat database lambat
+export const ARTICLE_SEARCH_TIMEOUT_MS = 3000
+
 // Daftar kata umum (stopword) bahasa Indonesia yang diabaikan saat mengambil kata kunci
 const STOPWORDS = new Set([
   'yang', 'dan', 'di', 'ke', 'dari', 'ini', 'itu', 'untuk', 'dengan', 'atau',
@@ -96,4 +99,32 @@ export async function searchRelevantArticles(
     orderBy: { createdAt: 'desc' },
     take: 3
   })
+}
+
+/**
+ * Memanggil searchRelevantArticles dengan batas waktu (default 3 detik).
+ * Jika waktu habis atau terjadi error database, kembalikan array kosong agar chat tetap berjalan.
+ */
+export async function searchRelevantArticlesWithTimeout(
+  query: string,
+  timeoutMs: number = ARTICLE_SEARCH_TIMEOUT_MS
+): Promise<ChatbotArticleSummary[]> {
+  let timeoutId: ReturnType<typeof setTimeout> | undefined
+
+  try {
+    const timeoutPromise = new Promise<never>((_, reject) => {
+      timeoutId = setTimeout(() => {
+        reject(new Error(`Batas waktu pencarian artikel (${timeoutMs} ms) terlampaui`))
+      }, timeoutMs)
+    })
+
+    return await Promise.race([searchRelevantArticles(query), timeoutPromise])
+  } catch (error) {
+    console.warn('Pencarian artikel dilewati karena timeout/error:', error)
+    return []
+  } finally {
+    if (timeoutId) {
+      clearTimeout(timeoutId)
+    }
+  }
 }
