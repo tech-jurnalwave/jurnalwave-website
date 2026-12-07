@@ -12,6 +12,14 @@ const STOPWORDS = new Set([
   'berita', 'artikel', 'terbaru', 'hari', 'jurnalwave'
 ])
 
+// Pemetaan sinonim kata kunci ke nilai kolom category yang ada di database (tech, sport, dll.)
+const CATEGORY_SYNONYMS: Record<string, string> = {
+  teknologi: 'tech',
+  game: 'tech',
+  gadget: 'tech',
+  olahraga: 'sport'
+}
+
 export interface ChatbotArticleSummary {
   id: string
   title: string
@@ -58,9 +66,16 @@ export async function searchRelevantArticles(
     ]
   }
 
-  // Jika ada kata kunci, cari artikel yang cocok di title, excerpt, atau category
+  // Jika ada kata kunci, perluas dengan sinonim kategori DB lalu cari di title, excerpt, atau category
   if (keywords.length > 0) {
-    const keywordConditions = keywords.flatMap((kw) => [
+    const expandedKeywords = Array.from(
+      new Set([
+        ...keywords,
+        ...keywords.map((kw) => CATEGORY_SYNONYMS[kw]).filter(Boolean)
+      ])
+    )
+
+    const keywordConditions = expandedKeywords.flatMap((kw) => [
       { title: { contains: kw, mode: 'insensitive' as const } },
       { excerpt: { contains: kw, mode: 'insensitive' as const } },
       { category: { contains: kw, mode: 'insensitive' as const } }
