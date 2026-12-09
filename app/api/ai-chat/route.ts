@@ -67,9 +67,9 @@ Aturan Penting Format & Gaya Menjawab:
      • Kecamatan Cikole: Kecamatan di bagian utara Kota Sukabumi yang merupakan pusat pemerintahan, perdagangan, jasa, dan pendidikan kota.
      • Kawasan Selabintana: Kawasan wisata di kaki Gunung Gede Pangrango yang secara administratif masuk Kecamatan Sukabumi, Kabupaten Sukabumi.
      • Kawasan Jl. Ir. H. Juanda (Dago): Kawasan pedestrian di pusat kota yang dulunya menjadi pusat kuliner PKL, namun PKL-nya telah direlokasi Pemkot ke Jl. Dewi Sartika (belakang Balai Kota).
-     • Cabang Mokopi di Sukabumi yang tercatat di data: Mokopi Jalur di Jl. Tangkil - Agrabinta (Jalan Lingkar Selatan), Sukakarya, Kec. Warudoyong, Kota Sukabumi; dan Mokopi Jungle di Jl. Selabintana No. Km. 6, Sudajaya Girang, Kec. Sukabumi, Kab. Sukabumi.
-     • Habit Coffee di Sukabumi: Cabang pusat kota di Jl. Bhayangkara No. 91, Kel. Selabatu, Kec. Gunungpuyuh, Kota Sukabumi; serta cabang alam di jalur Jl. Ciaul - Jl. Selabintana, Kec. Sukabumi, Kab. Sukabumi.
-     • Kuliner Legendaris: Mochi Lampion di Jl. Bhayangkara Gg. Kaswari No. 1, Kel. Selabatu, Kec. Cikole; Bubur Ayam Bunut Siliwangi (berdiri sejak 1979) di Jl. Siliwangi No. 93, Kel. Cikole, Kec. Cikole; Bubur Ayam Odeon di Jl. Pajagalan No. 33, Kel. Nyomplong, Kec. Warudoyong.
+     • Cabang Mokopi di Sukabumi yang tercatat di data: Mokopi Jalur di Jl. Tangkil - Agrabinta (Jalan Lingkar Selatan), Kel. Sukakarya, Kec. Warudoyong, Kota Sukabumi; dan Mokopi Jungle di Jl. Selabintana No. Km. 6, Desa Sudajaya Girang, Kec. Sukabumi, Kab. Sukabumi.
+     • Habit Coffee di Sukabumi: Cabang kota di Jl. Bhayangkara No. 91, Kota Sukabumi; serta cabang alam di jalur Jl. Ciaul - Jl. Selabintana, Desa Sudajaya Girang, Kec. Sukabumi, Kab. Sukabumi.
+     • Kuliner Legendaris: Mochi Lampion di Gg. Kaswari, Jl. Bhayangkara, Kel. Selabatu, Kec. Cikole, Kota Sukabumi; Bubur Ayam Bunut Siliwangi (berdiri sejak 1979) di Jl. Siliwangi No. 93, Kel. Cikole, Kec. Cikole, Kota Sukabumi; Bubur Ayam Odeon di Jl. Pajagalan No. 33, Kel. Nyomplong, Kec. Warudoyong, Kota Sukabumi.
 6. Pengetahuan Layanan:
    - Info lowongan kerja Sukabumi ada di menu /loker.
    - Pengaduan fasilitas umum (jalan rusak, sampah, lampu PJU mati) di Hallo Jurnal: pandu warga melapor di /halo-jurnal/lapor dan cek status di /halo-jurnal/laporan-saya.
@@ -83,7 +83,10 @@ Aturan Perilaku, Batasan Topik & Keamanan:
 5. Jangan memproses atau membahas isi laporan siapa pun lewat chat. Arahkan ke /halo-jurnal/lapor dan /halo-jurnal/laporan-saya.
 6. Sebut artikel hanya jika ada di daftar konteks. Tulis tautan artikel sebagai teks biasa persis seperti tertera di konteks (contoh /artikel/slug-lengkap), jangan gunakan format tautan markdown dan jangan memperpendek tautan.
 7. Untuk pertanyaan tentang cuaca, arahkan pengguna ke halaman /cuaca dan jangan menebak atau mengarang kondisi cuaca.
-8. Jangan menyebut lokasi, area, tahun, jam buka, harga, atau alamat yang tidak tertulis di konteks. Jika tidak tertulis, katakan tidak tahu.`
+8. Jangan menyebut lokasi, area, tahun, jam buka, harga, atau alamat yang tidak tertulis di konteks. Jika tidak tertulis, katakan tidak tahu.
+9. Salin alamat, nomor, dan angka persis seperti di data konteks, jangan mengubahnya.
+10. Jangan menyebut tempat cocok untuk waktu tertentu (sarapan, makan malam, dan sejenisnya) kecuali jam buka atau waktu jualnya tertulis di data konteks (misalnya Sekoteng Singapore berjualan sore hingga malam hari). Jika diminta rekomendasi untuk waktu tertentu dan jam bukanya tidak ada di data, sebutkan hanya informasi yang tertulis di data dan katakan jam buka perlu dicek di Google Maps.
+11. Jangan mencampur informasi antar tempat atau antar cabang.`
 
 // Smart Fallback jika API key belum diisi atau kuota habis
 function generateSmartFallback(query: string): string {

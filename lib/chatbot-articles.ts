@@ -9,7 +9,8 @@ const STOPWORDS = new Set([
   'pada', 'ada', 'apa', 'saja', 'tentang', 'bagaimana', 'apakah', 'berapa',
   'dimana', 'mana', 'siapa', 'kapan', 'kenapa', 'mengapa', 'bisa', 'mau',
   'cari', 'tolong', 'dong', 'ya', 'nih', 'sih', 'kak', 'min', 'info',
-  'berita', 'artikel', 'terbaru', 'hari', 'jurnalwave'
+  'berita', 'artikel', 'terbaru', 'hari', 'jurnalwave',
+  'baru', 'paling', 'ringkas', 'terkini'
 ])
 
 // Pemetaan sinonim kata kunci ke nilai kolom category yang ada di database (tech, sport, dll.)

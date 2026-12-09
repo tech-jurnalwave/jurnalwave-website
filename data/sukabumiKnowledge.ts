@@ -74,8 +74,8 @@ export const SUKABUMI_REGIONS: RegionInfo[] = [
 export const SUKABUMI_CAFES: CafeSpot[] = [
   {
     name: 'Habit Coffee',
-    area: 'Perkotaan / Pusat Kota (Gunungpuyuh) & Selabintana',
-    addressOrZone: 'Cabang Kota: Jl. Bhayangkara No. 91, Kel. Selabatu, Kec. Gunungpuyuh, Kota Sukabumi; Cabang Selabintana: Jl. Ciaul - Jl. Selabintana (Sudajaya Girang), Kec. Sukabumi, Kab. Sukabumi.',
+    area: 'Perkotaan / Pusat Kota & Selabintana',
+    addressOrZone: 'Cabang Kota: Jl. Bhayangkara No. 91, Kota Sukabumi; Cabang Selabintana: Jl. Ciaul - Jl. Selabintana, Desa Sudajaya Girang, Kec. Sukabumi, Kab. Sukabumi.',
     concept: 'Kedai kopi dengan dua lokasi: cabang pertama di pusat kota (Jl. Bhayangkara) dan cabang kedua bernuansa hutan/alam di jalur Selabintana.',
     highlights: 'Kopi dan area santai untuk nongkrong di pusat kota maupun suasana alam terbuka di cabang Selabintana.',
     sumber: [
@@ -83,12 +83,12 @@ export const SUKABUMI_CAFES: CafeSpot[] = [
       'https://wanderboat.ai/restaurants/indonesia/sukabumi/habit-coffee/PRjPDLftQFyXSjtT60sXRA',
       'https://kumparan.com/seputar-bandung/3-tempat-nongkrong-sukabumi-untuk-ngopi-santai-23r1h1pwuat'
     ],
-    diverifikasi: '2026-12-07'
+    diverifikasi: '2026-12-09'
   },
   {
     name: 'Mokopi Jalur',
     area: 'Perkotaan / Lingkar Selatan (Warudoyong, Kota Sukabumi)',
-    addressOrZone: 'Jl. Tangkil - Agrabinta (Jalan Lingkar Selatan), Sukakarya, Kec. Warudoyong, Kota Sukabumi.',
+    addressOrZone: 'Jl. Tangkil - Agrabinta (Jalan Lingkar Selatan), Kel. Sukakarya, Kec. Warudoyong, Kota Sukabumi.',
     concept: 'Kafe bertingkat bergaya industrial modern minimalis di jalur Lingkar Selatan Kota Sukabumi.',
     highlights: 'Kopi susu (Mokosusu), minuman non-kopi, dan camilan dengan area duduk luas.',
     sumber: [
@@ -96,19 +96,19 @@ export const SUKABUMI_CAFES: CafeSpot[] = [
       'https://henihikmayanifauzia.com/kafe-mokopi-jalur-tempat-ngopi-di-sukabumi/',
       'https://sukabumiku.id/mokopi-tempat-nongkrong-asyik-bersantai-di-sukabumi/'
     ],
-    diverifikasi: '2026-12-07'
+    diverifikasi: '2026-12-09'
   },
   {
     name: 'Mokopi Jungle',
     area: 'Selabintana (Kec. Sukabumi, Kab. Sukabumi)',
-    addressOrZone: 'Jl. Selabintana No. Km. 6, Sudajaya Girang, Kec. Sukabumi, Kabupaten Sukabumi.',
+    addressOrZone: 'Jl. Selabintana No. Km. 6, Desa Sudajaya Girang, Kec. Sukabumi, Kabupaten Sukabumi.',
     concept: 'Kafe semi-outdoor yang dikelilingi pepohonan rimbun di jalur Selabintana.',
     highlights: 'Menu kopi dan camilan Mokopi dengan suasana sejuk pepohonan.',
     sumber: [
       'https://www.detik.com/jabar/kuliner/d-6110860/5-kafe-hits-di-sukabumi-cocok-buat-nongkrong-di-akhir-pekan',
       'https://sukabumiku.id/mokopi-tempat-nongkrong-asyik-bersantai-di-sukabumi/'
     ],
-    diverifikasi: '2026-12-07'
+    diverifikasi: '2026-12-09'
   }
 ]
 
@@ -117,13 +117,14 @@ export const SUKABUMI_CULINARY: CulinarySpot[] = [
   {
     name: 'Mochi Lampion (Mochi Kaswari)',
     type: 'Oleh-oleh Legendaris',
-    location: 'Jl. Bhayangkara, Gg. Kaswari No. 1, Kel. Selabatu, Kec. Cikole, Kota Sukabumi',
+    location: 'Gg. Kaswari, Jl. Bhayangkara, Kel. Selabatu, Kec. Cikole, Kota Sukabumi',
     description: 'Kue mochi oleh-oleh khas Sukabumi yang dikemas dalam keranjang bambu kecil (besek) dengan aneka isian seperti kacang tanah, durian, cokelat, dan keju.',
     sumber: [
       'https://www.visitsukabumi.com/place/mochi-kaswari-lampion',
-      'https://www.sukabumiupdate.com/food-travel/119982/3-rekomendasi-toko-mochi-di-sukabumi-ada-yang-berdiri-sejak-tahun-1964'
+      'https://www.sukabumiupdate.com/food-travel/119982/3-rekomendasi-toko-mochi-di-sukabumi-ada-yang-berdiri-sejak-tahun-1964',
+      'https://www.redaksitoday.com/kuliner/34468340/berada-di-gang-dan-tempat-jualan-di-rumah-mochi-lampion-gang-kaswari-makanan-ringan-legendaris-kota-sukabumi'
     ],
-    diverifikasi: '2026-12-07'
+    diverifikasi: '2026-12-09'
   },
   {
     name: 'Bubur Ayam Bunut Siliwangi',
