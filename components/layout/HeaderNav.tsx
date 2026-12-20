@@ -73,21 +73,34 @@ export const HeaderNav: React.FC = () => {
 
     syncCategories();
 
-    // 2. Sinkronkan dengan data server global secara tenang di background
-    fetch('/api/categories', { cache: 'no-store' })
-      .then((res) => res.json())
-      .then((json) => {
-        if (json.success && Array.isArray(json.data) && json.data.length > 0) {
-          if (JSON.stringify(json.data) !== JSON.stringify(categoriesRef.current)) {
-            setCategories(json.data);
+    // 2. Sinkronkan dengan data server global secara tenang di background (maksimal tiap 5 menit per sesi)
+    let shouldFetchCategories = true;
+    try {
+      const lastSynced = Number(sessionStorage.getItem('jurnal_wave_categories_synced_at') || '0');
+      if (lastSynced && Date.now() - lastSynced < 300000) {
+        shouldFetchCategories = false;
+      }
+    } catch {}
+
+    if (shouldFetchCategories) {
+      fetch('/api/categories')
+        .then((res) => res.json())
+        .then((json) => {
+          if (json.success && Array.isArray(json.data) && json.data.length > 0) {
             try {
-              localStorage.setItem('jurnal_wave_custom_categories', JSON.stringify(json.data));
-              localStorage.setItem('jurnal_wave_categories', JSON.stringify(json.data));
+              sessionStorage.setItem('jurnal_wave_categories_synced_at', String(Date.now()));
             } catch {}
+            if (JSON.stringify(json.data) !== JSON.stringify(categoriesRef.current)) {
+              setCategories(json.data);
+              try {
+                localStorage.setItem('jurnal_wave_custom_categories', JSON.stringify(json.data));
+                localStorage.setItem('jurnal_wave_categories', JSON.stringify(json.data));
+              } catch {}
+            }
           }
-        }
-      })
-      .catch(() => {});
+        })
+        .catch(() => {});
+    }
 
     window.addEventListener('storage', syncCategories);
     return () => window.removeEventListener('storage', syncCategories);

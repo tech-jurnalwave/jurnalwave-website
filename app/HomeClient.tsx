@@ -40,9 +40,9 @@ export function HomeClient({ initialArticles = [], initialReels = [] }: HomeClie
       }
     };
 
-    // Fungsi fetch terbaru dari server (bukan hanya baca localStorage)
+    // Fungsi fetch terbaru dari server (hanya dipakai jika initialArticles SSR kosong)
     const fetchLatestArticles = () => {
-      fetch('/api/articles', { cache: 'no-store' })
+      fetch('/api/articles')
         .then((res) => {
           if (!res.ok) throw new Error(`HTTP error ${res.status}`);
           return res.json();
@@ -65,7 +65,7 @@ export function HomeClient({ initialArticles = [], initialReels = [] }: HomeClie
         });
     };
 
-    // 1. Instant render dari initialArticles (SSR data)
+    // 1. Instant render dari initialArticles (SSR/ISR data)
     if (initialArticles && initialArticles.length > 0) {
       const published = initialArticles.filter((a: Article) => !a.status || a.status === 'published');
       setArticles(published);
@@ -74,14 +74,12 @@ export function HomeClient({ initialArticles = [], initialReels = [] }: HomeClie
       } catch {}
       setLoading(false);
     } else {
-      // Fallback: baca localStorage jika SSR kosong
+      // Fallback: baca localStorage lalu ambil dari server jika SSR kosong
       syncFromLocalStorage();
+      fetchLatestArticles();
     }
 
-    // 2. Background sync: selalu ambil data terbaru dari server
-    fetchLatestArticles();
-
-    const handleFocus = () => fetchLatestArticles();
+    const handleFocus = () => syncFromLocalStorage();
     const handleStorage = () => syncFromLocalStorage();
 
     window.addEventListener('storage', handleStorage);

@@ -1,8 +1,6 @@
-﻿import type { Metadata } from 'next'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
-
-export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Tentang Kami',

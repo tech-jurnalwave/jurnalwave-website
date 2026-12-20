@@ -23,9 +23,21 @@ export function LokerClient({
   const [visibleCount, setVisibleCount] = useState<number>(JOBS_PER_PAGE);
 
   React.useEffect(() => {
-    // Sinkronisasi data lowongan kerja dari database server
+    const syncJobsFromLocal = () => {
+      try {
+        const saved = localStorage.getItem('jurnal_wave_jobs');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            setJobs(parsed.filter((j: Job) => j.isActive !== false));
+          }
+        }
+      } catch {}
+    };
+
+    // Sinkronisasi data lowongan kerja dari database server hanya jika SSR/ISR kosong
     const fetchLatestJobs = () => {
-      fetch('/api/jobs', { cache: 'no-store' })
+      fetch('/api/jobs')
         .then((res) => {
           if (!res.ok) throw new Error('Failed to fetch jobs');
           return res.json();
@@ -41,26 +53,27 @@ export function LokerClient({
         })
         .catch(() => {
           // Fallback lokal jika offline
-          try {
-            const saved = localStorage.getItem('jurnal_wave_jobs');
-            if (saved) {
-              const parsed = JSON.parse(saved);
-              if (Array.isArray(parsed)) {
-                setJobs(parsed.filter((j: Job) => j.isActive !== false));
-              }
-            }
-          } catch {}
+          syncJobsFromLocal();
         });
     };
 
-    fetchLatestJobs();
-    window.addEventListener('storage', fetchLatestJobs);
-    window.addEventListener('focus', fetchLatestJobs);
+    if (initialJobs && initialJobs.length > 0) {
+      const activeInitial = initialJobs.filter((j) => j.isActive !== false);
+      setJobs(activeInitial);
+      try {
+        localStorage.setItem('jurnal_wave_jobs', JSON.stringify(activeInitial));
+      } catch {}
+    } else {
+      fetchLatestJobs();
+    }
+
+    window.addEventListener('storage', syncJobsFromLocal);
+    window.addEventListener('focus', syncJobsFromLocal);
     return () => {
-      window.removeEventListener('storage', fetchLatestJobs);
-      window.removeEventListener('focus', fetchLatestJobs);
+      window.removeEventListener('storage', syncJobsFromLocal);
+      window.removeEventListener('focus', syncJobsFromLocal);
     };
-  }, []);
+  }, [initialJobs]);
 
   const types = ['Semua', 'Full-Time', 'Part-Time', 'Freelance', 'Remote', 'Magang'];
 

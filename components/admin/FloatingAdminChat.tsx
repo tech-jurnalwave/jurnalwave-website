@@ -699,8 +699,9 @@ export default function FloatingAdminChat() {
         }
       }
     }
+    const handleFocus = () => handleSync()
     window.addEventListener('storage', handleSync as any)
-    window.addEventListener('focus', () => handleSync())
+    window.addEventListener('focus', handleFocus)
 
     let broadcastChannel: BroadcastChannel | null = null
     try {
@@ -715,17 +716,30 @@ export default function FloatingAdminChat() {
       }
     } catch {}
 
+    const intervalMs = isOpen ? 8000 : 30000
     const pollInterval = setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return
       scanAllTicketChats()
       if (isOpen) {
         loadActiveMessages()
       }
-    }, 3000)
+    }, intervalMs)
+
+    const handleVisibilityChange = () => {
+      if (typeof document !== 'undefined' && !document.hidden) {
+        scanAllTicketChats()
+        if (isOpen) {
+          loadActiveMessages()
+        }
+      }
+    }
+    document.addEventListener('visibilitychange', handleVisibilityChange)
 
     return () => {
       clearInterval(pollInterval)
       window.removeEventListener('storage', handleSync as any)
-      window.removeEventListener('focus', () => handleSync())
+      window.removeEventListener('focus', handleFocus)
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
       if (broadcastChannel) {
         try {
           broadcastChannel.close()

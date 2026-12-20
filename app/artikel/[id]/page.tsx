@@ -7,8 +7,7 @@ interface ArticleDetailPageProps {
   params: Promise<{ id: string }>;
 }
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+export const revalidate = 300;
 
 export async function generateMetadata({ params }: ArticleDetailPageProps): Promise<Metadata> {
   let { id } = await params;

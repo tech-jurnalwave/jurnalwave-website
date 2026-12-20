@@ -1,7 +1,7 @@
-﻿/**
- * SUKABUMI KNOWLEDGE BASE (MASTER DATA LOKAL SUKABUMI)
- * Basis pengetahuan otentik, faktual, dan mendalam seputar Kota dan Kabupaten Sukabumi.
- * Digunakan oleh JurnalWave AI agar bebas halusinasi dan memiliki pemahaman wilayah yang presisi.
+/**
+ * SUKABUMI KNOWLEDGE BASE (DATA LOKAL SUKABUMI TERVERIFIKASI)
+ * Hanya memuat entri yang terverifikasi minimal 2 sumber independen (per 2026-12-07).
+ * Detail verifikasi dan entri yang dihapus dicatat di docs/verifikasi-data.md.
  */
 
 export interface CafeSpot {
@@ -10,6 +10,8 @@ export interface CafeSpot {
   addressOrZone: string
   concept: string
   highlights: string
+  sumber: string[]
+  diverifikasi: string
 }
 
 export interface CulinarySpot {
@@ -17,6 +19,8 @@ export interface CulinarySpot {
   type: string
   location: string
   description: string
+  sumber: string[]
+  diverifikasi: string
 }
 
 export interface RegionInfo {
@@ -29,173 +33,166 @@ export interface RegionInfo {
 // 1. ZONASI WILAYAH KOTA & KABUPATEN SUKABUMI
 export const SUKABUMI_REGIONS: RegionInfo[] = [
   {
-    name: 'Cikole',
+    name: 'Cikole (Kecamatan di Kota Sukabumi)',
     type: 'kota',
-    character: 'Kawasan dataran tinggi utara kota, berhawa sejuk pegunungan, asri dikelilingi pohon pinus menuju kaki Gunung Gede Selabintana. Pusat kafe berkonsep alam/pegunungan dan resto Sunda keluarga.',
-    landmarks: ['Jl. Surya Kencana', 'Jl. Selabintana', 'Habit Coffee', 'Kopi D\'Cikole', 'Rumah Makan Cikole', 'Kopi Nako Kebon Jati']
+    character: 'Kecamatan di bagian utara Kota Sukabumi yang menjadi pusat pemerintahan, perdagangan, jasa, pendidikan, dan kesehatan (jantung kota).',
+    landmarks: ['Balai Kota Sukabumi', 'RSUD R. Syamsudin S.H.', 'Bubur Ayam Bunut (Jl. Siliwangi)', 'Mochi Lampion (Gg. Kaswari)', 'Rumah Makan Cikole (Jl. Cikole Dalam)']
   },
   {
-    name: 'Dago Sukabumi (Jl. Ir. H. Juanda)',
+    name: 'Dago (Jl. Ir. H. Juanda) & Jl. Dewi Sartika',
     type: 'kota',
-    character: 'Pusat tongkrongan jalanan (street food) anak muda Sukabumi di sore dan malam hari, pedestrian ramah pejalan kaki.',
-    landmarks: ['Balaikota Sukabumi', 'Kawasan Pedestrian Dago', 'Aneka jajanan kekinian dan kopi gerobak']
+    character: 'Kawasan pedestrian Jl. Ir. H. Juanda dulunya dikenal sebagai pusat PKL kuliner jalanan ("Dago Sukabumi"), namun Pemkot Sukabumi telah merelokasi PKL ke Jl. Dewi Sartika (belakang Balai Kota).',
+    landmarks: ['Balai Kota Sukabumi', 'Pedestrian Jl. Ir. H. Juanda', 'Kawasan relokasi kuliner Jl. Dewi Sartika']
   },
   {
     name: 'Bhayangkara & Siliwangi (Jalur Protokol Kota)',
     type: 'kota',
-    character: 'Koridor perkotaan utama, perbankan, rumah sakit, instansi kepolisian, dan sentra kuliner legendaris serta kedai kopi modern perkotaan.',
-    landmarks: ['RSUD Syamsudin SH (Bunut)', 'Polres Sukabumi Kota', 'Bubur Ayam Bunut (Jl. Siliwangi)', 'Mochi Lampion (Gang Kaswari)', 'Mokopi Bhayangkara']
+    character: 'Koridor perkotaan utama di pusat Kota Sukabumi dengan perkantoran, rumah sakit, sentra kuliner legendaris, dan kedai kopi.',
+    landmarks: ['RSUD R. Syamsudin S.H. (Bunut)', 'Bubur Ayam Bunut (Jl. Siliwangi No. 93)', 'Mochi Lampion (Gg. Kaswari)', 'Habit Coffee (Jl. Bhayangkara No. 91)']
   },
   {
-    name: 'Ahmad Yani & Pasar Pelita',
+    name: 'Ahmad Yani & Kebonjati',
     type: 'kota',
-    character: 'Jantung perniagaan legendaris Kota Sukabumi, pusat belanja, pertokoan emas, tekstil, dan kuliner malam legendaris.',
-    landmarks: ['Pasar Pelita', 'Sekoteng Singapore', 'Toko Kue & Roti Tradisional', 'Masjid Agung Kota Sukabumi', 'Alun-Alun Kota']
+    character: 'Kawasan perniagaan pusat Kota Sukabumi dan kuliner malam.',
+    landmarks: ['Jl. Jenderal Ahmad Yani', 'Sekoteng Singapore (perempatan lampu merah Jl. Ahmad Yani)', 'Bandros Atta (Jl. Gudang, Kebonjati)']
   },
   {
-    name: 'Warudoyong & Citamiang',
+    name: 'Warudoyong & Nyomplong',
     type: 'kota',
-    character: 'Kawasan perniagaan dan stasiun kereta api aktif Sukabumi (jalur KA Pangrango Sukabumi - Bogor dan KA Siliwangi Sukabumi - Cipatat).',
-    landmarks: ['Stasiun Kereta Api Sukabumi', 'Jl. Pelabuhan II', 'Bubur Ayam Odeon Nyomplong']
+    character: 'Kawasan perniagaan, permukiman, dan jalur Lingkar Selatan di Kota Sukabumi.',
+    landmarks: ['Jl. Pajagalan (kawasan Odeon, Nyomplong)', 'Bubur Ayam Odeon', 'Mokopi Jalur (Jl. Tangkil - Agrabinta / Lingkar Selatan)']
   },
   {
-    name: 'Baros & Lembursitu',
-    type: 'kota',
-    character: 'Pintu gerbang Sukabumi bagian selatan, kawasan perumahan berkembang, jalur lingkar selatan (Lingsel), dan wisata pemandian air panas Cikundul.',
-    landmarks: ['Jalur Lingkar Selatan (Lingsel)', 'Pemandian Air Panas Cikundul', 'Terminal Tipe A Sukabumi (KH Ahmad Sanusi)']
-  },
-  {
-    name: 'Cisaat (Kabupaten Sukabumi)',
+    name: 'Kadudampit & Selabintana (Kabupaten Sukabumi)',
     type: 'kabupaten',
-    character: 'Pusat keramaian Kabupaten Sukabumi perbatasan barat kota, pusat kuliner rakyat, sentra perikanan hias, dan akses menuju wisata Kadudampit / Situ Gunung.',
-    landmarks: ['Alun-Alun Cisaat', 'Masjid Qubbatul Islam', 'Sentra Kuliner Cisaat', 'Jalur masuk Polsek Cisaat / Kantor Pos Cisaat']
-  },
-  {
-    name: 'Kadudampit & Selabintana',
-    type: 'kabupaten',
-    character: 'Gerbang wisata alam pegunungan Taman Nasional Gunung Gede Pangrango.',
-    landmarks: ['Situ Gunung Suspension Bridge (Jembatan Gantung)', 'Curug Sawer', 'Taman Rekreasi Hotel Selabintana']
-  },
-  {
-    name: 'Cibadak & Cicurug',
-    type: 'kabupaten',
-    character: 'Pintu gerbang Sukabumi Utara, kawasan industri padat, perniagaan lintasan antar-provinsi Bogor-Sukabumi, dan akses tol Bocimi.',
-    landmarks: ['Gerbang Tol Parungkuda / Cibadak', 'Pasar Cibadak', 'RSUD Sekarwangi', 'Pabrik Air Mineral Aqua Babakanpari']
-  },
-  {
-    name: 'Palabuhanratu & Geopark Ciletuh',
-    type: 'kabupaten',
-    character: 'Ibukota Kabupaten Sukabumi di pesisir Samudera Hindia, pusat wisata bahari, pelelangan ikan, dan warisan bumi dunia UNESCO Geopark Ciletuh.',
-    landmarks: ['Pantai Karang Hawu', 'Pantai Citepus', 'Pelabuhan Perikanan Samudera', 'Curug Cimarinjung', 'Puncak Darma']
+    character: 'Kawasan wisata alam di Kabupaten Sukabumi bagian utara dekat kaki Gunung Gede Pangrango. Selabintana terletak di Kecamatan Sukabumi, Kabupaten Sukabumi.',
+    landmarks: ['Situ Gunung Suspension Bridge (Kadudampit)', 'Taman Rekreasi Selabintana (Kec. Sukabumi, Kab. Sukabumi)', 'Mokopi Jungle (Jl. Selabintana Km. 6)']
   }
 ]
 
-// 2. PEMETAAN TEMPAT NGOPI / KAFE SUKABUMI YANG AKURAT (ANTI-HALUSINASI)
+// 2. DAFTAR KAFE TERVERIFIKASI (MINIMAL 2 SUMBER INDEPENDEN)
 export const SUKABUMI_CAFES: CafeSpot[] = [
-  // Kafe Area Cikole & Selabintana (Suasana Alam & Pegunungan Dingin)
   {
     name: 'Habit Coffee',
-    area: 'Cikole / Selabintana',
-    addressOrZone: 'Kawasan atas Cikole arah Selabintana',
-    concept: 'Kafe estetik dengan udara sejuk pegunungan, desain modern-minimalis, sangat nyaman untuk work from cafe atau ngobrol santai.',
-    highlights: 'Signature latte, filter coffee V60, croissant, dan ambience sejuk.'
+    area: 'Perkotaan / Pusat Kota & Selabintana',
+    addressOrZone: 'Cabang Kota: Jl. Bhayangkara No. 91, Kota Sukabumi; Cabang Selabintana: Jl. Ciaul - Jl. Selabintana, Desa Sudajaya Girang, Kec. Sukabumi, Kab. Sukabumi.',
+    concept: 'Kedai kopi dengan dua lokasi: cabang pertama di pusat kota (Jl. Bhayangkara) dan cabang kedua bernuansa hutan/alam di jalur Selabintana.',
+    highlights: 'Kopi dan area santai untuk nongkrong di pusat kota maupun suasana alam terbuka di cabang Selabintana.',
+    sumber: [
+      'https://radarsukabumi.com/ekonomi/habit-coffee-sukabumi-seruput-kopi-dengan-suasana-tengah-hutan/',
+      'https://wanderboat.ai/restaurants/indonesia/sukabumi/habit-coffee/PRjPDLftQFyXSjtT60sXRA',
+      'https://kumparan.com/seputar-bandung/3-tempat-nongkrong-sukabumi-untuk-ngopi-santai-23r1h1pwuat'
+    ],
+    diverifikasi: '2026-12-09'
   },
   {
-    name: 'Kopi D\'Cikole',
-    area: 'Cikole',
-    addressOrZone: 'Jl. Cikole Sukabumi',
-    concept: 'Tempat ngopi semi outdoor dengan panorama perbukitan hijau dan udara sejuk khas perbukitan utara Sukabumi.',
-    highlights: 'Kopi tubruk lokal, es kopi susu gula aren, pisang goreng keju.'
+    name: 'Mokopi Jalur',
+    area: 'Perkotaan / Lingkar Selatan (Warudoyong, Kota Sukabumi)',
+    addressOrZone: 'Jl. Tangkil - Agrabinta (Jalan Lingkar Selatan), Kel. Sukakarya, Kec. Warudoyong, Kota Sukabumi.',
+    concept: 'Kafe bertingkat bergaya industrial modern minimalis di jalur Lingkar Selatan Kota Sukabumi.',
+    highlights: 'Kopi susu (Mokosusu), minuman non-kopi, dan camilan dengan area duduk luas.',
+    sumber: [
+      'https://www.jajandolan.com/2024/01/mokopi-jalur-sukabumi-lokasi-dan-harga.html',
+      'https://henihikmayanifauzia.com/kafe-mokopi-jalur-tempat-ngopi-di-sukabumi/',
+      'https://sukabumiku.id/mokopi-tempat-nongkrong-asyik-bersantai-di-sukabumi/'
+    ],
+    diverifikasi: '2026-12-09'
   },
   {
-    name: 'Selabintana Coffee & Eatery',
-    area: 'Selabintana / Cikole Atas',
-    addressOrZone: 'Kawasan Wisata Selabintana',
-    concept: 'Nuansa alam terbuka di bawah rindangnya pohon pinus tua, udara sangat segar dan dingin.',
-    highlights: 'Kopi hangat seduh manual, camilan tradisional, suasana healing di bawah pinus.'
-  },
-  {
-    name: 'Kopi Nako Kebon Jati',
-    area: 'Cikole / Sukabumi Utara',
-    addressOrZone: 'Jl. Gunung Jaya / Cikole',
-    concept: 'Kafe berarsitektur kaca khas Nako yang berada di tengah perkebunan jati yang luas, instagramable dan ramah keluarga.',
-    highlights: 'Es Kopi Nako, Nasi Bogana, aneka pastry, dan spot foto estetik.'
-  },
-  {
-    name: 'Pine Forest Cafe',
-    area: 'Cikole Atas',
-    addressOrZone: 'Jalur wisata alam Selabintana',
-    concept: 'Menyesap kopi langsung di tengah kanopi hutan pinus pegunungan.',
-    highlights: 'Minuman hangat penghalau dingin, sosis bakar, wedang jahe dan latte.'
-  },
-
-  // Kafe Area Perkotaan & Pusat Kota (Bukan di Cikole!)
-  {
-    name: 'Mokopi Sukabumi',
-    area: 'Perkotaan (Bhayangkara / Tipar)',
-    addressOrZone: 'Jl. Bhayangkara dan area pusat kota Sukabumi (BUKAN DI CIKOLE)',
-    concept: 'Tempat nongkrong kasual yang sangat populer di kalangan pelajar dan mahasiswa karena harga menunya yang ramah di kantong.',
-    highlights: 'Mokosusu (kopi susu aneka rasa), minuman cokelat, teh kekinian, dan camilan kentang goreng.'
-  },
-  {
-    name: 'Anatomi Coffee',
-    area: 'Pusat Kota',
-    addressOrZone: 'Kawasan tengah kota Sukabumi',
-    concept: 'Specialty coffee shop untuk penikmat cita rasa kopi serius dengan racikan barista handal.',
-    highlights: 'Single origin beans, espresso based drinks, manual brew.'
-  },
-  {
-    name: 'Kawasan Pedestrian Dago (Street Coffee)',
-    area: 'Dago (Jl. Ir. H. Juanda)',
-    addressOrZone: 'Jl. Ir. H. Juanda, Kota Sukabumi',
-    concept: 'Area jalan kaki di jantung kota tempat berkumpulnya berbagai tenant kopi dan jajanan jalanan di bawah lampu kota.',
-    highlights: 'Kopi tubruk, es kopi susu cup praktis, roti bakar, dan aneka sate taichan.'
+    name: 'Mokopi Jungle',
+    area: 'Selabintana (Kec. Sukabumi, Kab. Sukabumi)',
+    addressOrZone: 'Jl. Selabintana No. Km. 6, Desa Sudajaya Girang, Kec. Sukabumi, Kabupaten Sukabumi.',
+    concept: 'Kafe semi-outdoor yang dikelilingi pepohonan rimbun di jalur Selabintana.',
+    highlights: 'Menu kopi dan camilan Mokopi dengan suasana sejuk pepohonan.',
+    sumber: [
+      'https://www.detik.com/jabar/kuliner/d-6110860/5-kafe-hits-di-sukabumi-cocok-buat-nongkrong-di-akhir-pekan',
+      'https://sukabumiku.id/mokopi-tempat-nongkrong-asyik-bersantai-di-sukabumi/'
+    ],
+    diverifikasi: '2026-12-09'
   }
 ]
 
-// 3. KULINER KHAS LEGENDARIS SUKABUMI
+// 3. KULINER KHAS LEGENDARIS SUKABUMI TERVERIFIKASI
 export const SUKABUMI_CULINARY: CulinarySpot[] = [
   {
     name: 'Mochi Lampion (Mochi Kaswari)',
     type: 'Oleh-oleh Legendaris',
-    location: 'Gang Kaswari No. 19 (Masuk dari Jl. Bhayangkara), Kota Sukabumi',
-    description: 'Kue mochi legendaris nomor 1 Sukabumi sejak 1983. Dikemas dalam keranjang bambu kecil (besek), teksturnya super kenyal dan lembut dengan isian kacang tanah manis autentik, durian, cokelat, hingga keju.'
+    location: 'Gg. Kaswari, Jl. Bhayangkara, Kel. Selabatu, Kec. Cikole, Kota Sukabumi',
+    description: 'Kue mochi oleh-oleh khas Sukabumi yang dikemas dalam keranjang bambu kecil (besek) dengan aneka isian seperti kacang tanah, durian, cokelat, dan keju.',
+    sumber: [
+      'https://www.visitsukabumi.com/place/mochi-kaswari-lampion',
+      'https://www.sukabumiupdate.com/food-travel/119982/3-rekomendasi-toko-mochi-di-sukabumi-ada-yang-berdiri-sejak-tahun-1964',
+      'https://www.redaksitoday.com/kuliner/34468340/berada-di-gang-dan-tempat-jualan-di-rumah-mochi-lampion-gang-kaswari-makanan-ringan-legendaris-kota-sukabumi'
+    ],
+    diverifikasi: '2026-12-09'
   },
   {
     name: 'Bubur Ayam Bunut Siliwangi',
     type: 'Sarapan & Makan Legendaris',
-    location: 'Jl. Siliwangi No. 93, Cikole, Kota Sukabumi',
-    description: 'Bubur ayam khas Sukabumi paling tersohor sejak 1975. Ciri khasnya adalah kuah kaldu gurih kuning bening, suwiran ayam kampung tebal, emping, serta aneka sate usus dan ati ampela.'
+    location: 'Jl. Siliwangi No. 93, Kel. Cikole, Kec. Cikole, Kota Sukabumi',
+    description: 'Bubur ayam legendaris Sukabumi yang berdiri sejak 1979, terkenal dengan suwiran daging ayam kampung melimpah, kuah kaldu gurih, emping, serta pilihan sate pelengkap.',
+    sumber: [
+      'https://food.detik.com/warung-makan/d-8762764/bubur-ayam-sukabumi-ini-eksis-sejak-1979-topping-ayam-kampungnya-royal',
+      'https://www.idntimes.com/food/dining-guide/rekomendasi-bubur-ayam-di-sukabumi-c1c2-01-3ln1w-7wyz7v'
+    ],
+    diverifikasi: '2026-12-07'
   },
   {
     name: 'Bubur Ayam Odeon',
-    type: 'Kuliner Non-Halal / Tradisional Legendaris',
-    location: 'Jl. Danalaya No. 1 (dekat Nyomplong), Kota Sukabumi',
-    description: 'Bubur khas peranakan Tionghoa legendaris Sukabumi yang berdiri sejak puluhan tahun silam dengan racikan ayam rebus oriental gurih.'
+    type: 'Kuliner Tradisional Legendaris',
+    location: 'Jl. Pajagalan No. 33, Kel. Nyomplong, Kec. Warudoyong, Kota Sukabumi',
+    description: 'Bubur ayam khas Sukabumi di kawasan Pecinan Odeon yang berdiri sejak 1959, disajikan dengan irisan ayam kampung, sawi asin, tumis kentang, dan kerupuk pangsit.',
+    sumber: [
+      'https://buburodeon.com/kontak/',
+      'https://herstory.co.id/read10014/sarapan-nikmat-dengan-bubur-ayam-odeon-khas-sukabumi-intip-resepnya-yuk'
+    ],
+    diverifikasi: '2026-12-07'
   },
   {
     name: 'Sekoteng Singapore Sukabumi',
     type: 'Kuliner Malam Penghangat',
-    location: 'Jl. Jenderal Ahmad Yani (depan ruko perkotaan malam hari)',
-    description: 'Minuman hangat jahe manis legendaris Sukabumi dengan isian melimpah: pacar cina, kolang-kaling, kacang tanah sangrai gurih, potongan roti tawar, dan susu kental manis.'
+    location: 'Sekitar Jl. Jenderal Ahmad Yani No. 293 (perempatan lampu merah Jl. Ahmad Yani), Kel. Kebonjati, Kec. Cikole, Kota Sukabumi',
+    description: 'Minuman kuah jahe hangat legendaris yang berjualan sore hingga malam hari dengan isian pacar cina, kolang-kaling, kacang hijau, roti tawar, dan biskuit.',
+    sumber: [
+      'https://www.liputan6.com/regional/read/5725108/mengenal-sekoteng-singapore-kuliner-hits-dan-legendaris-di-sukabumi',
+      'https://gofood.co.id/sukabumi/restaurant/siekuoteng-singapore-lampu-merah-a-yani-0ce4001d-edf0-443b-a9d0-f177cb31c8aa',
+      'https://www.traveloka.com/id-id/explore/destination/minuman-khas-sukabumi/1007881?utm_id=YAYGNHV0'
+    ],
+    diverifikasi: '2026-12-07'
   },
   {
     name: 'Rumah Makan Cikole',
-    type: 'Restoran Sunda Keluarga',
-    location: 'Jl. Cikole Dalam, Kota Sukabumi',
-    description: 'Restoran masakan Sunda otentik favorit keluarga Sukabumi. Menu andalannya adalah pepes ikan mas, ayam bakar bumbu rujak, lalapan petai segar, dan sambal dadak pedas nikmat.'
+    type: 'Restoran Keluarga',
+    location: 'Jl. Cikole Dalam No. 34, Kel. Cikole, Kec. Cikole, Kota Sukabumi',
+    description: 'Rumah makan keluarga di Sukabumi yang dikenal dengan menu ayam tulang lunak serta hidangan khas Sunda.',
+    sumber: [
+      'https://gofood.co.id/sukabumi/restaurant/rm-cikole-ayam-tulang-lunak-sukabumi-6785e04d-43b8-43d9-ac2c-dd8279779d76',
+      'https://wanderboat.ai/restaurants/indonesia/sukabumi/rumah-makan-cikole-sukabumi/xHZRBsBDRQ2BVVW_Ob3qXw'
+    ],
+    diverifikasi: '2026-12-07'
   },
   {
     name: 'Bandros Atta',
     type: 'Jajanan Tradisional Malam',
-    location: 'Jl. Gudang, Kebonjati, Kota Sukabumi',
-    description: 'Kue bandros tradisional berbahan tepung beras dan kelapa parut gurih yang dimasak dengan cetakan arang tradisional. Disajikan hangat bertabur gula pasir.'
+    location: 'Jl. Gudang, Kel. Kebonjati, Kec. Cikole, Kota Sukabumi',
+    description: 'Kue bandros legendaris yang dimasak menggunakan cetakan tradisional dan dijual sore hingga malam hari dengan aneka pilihan rasa.',
+    sumber: [
+      'https://www.sukabumiupdate.com/food-travel/120733/5-rekomendasi-bandros-enak-di-sukabumi-rasanya-lezat-dan-bikin-nagih',
+      'https://gofood.co.id/sukabumi/restaurant/bandros-ata-sukabumi-8405c58e-5c1f-4283-9efa-f6cf7f972249?source=chiefeaterdotcom',
+      'https://henihikmayanifauzia.com/bandros-ata/'
+    ],
+    diverifikasi: '2026-12-07'
   },
   {
     name: 'Nasi Uduk Mamih Ungu',
     type: 'Kuliner Khas Unik',
-    location: 'Jl. Brawijaya No. 16, Sriwidari, Kota Sukabumi',
-    description: 'Nasi uduk berwarna ungu alami yang dibuat dari sari buah bit dan ubi ungu, disajikan lengkap dengan ayam goreng, tempe orek, dan sambal terasi.'
+    location: 'Jl. Brawijaya No. 16, Kel. Sriwidari, Kec. Gunungpuyuh, Kota Sukabumi',
+    description: 'Restoran keluarga dan kafe di Sukabumi yang terkenal dengan nasi uduk berwarna ungu alami dari sari buah bit dan ubi ungu.',
+    sumber: [
+      'https://www.detik.com/jabar/kuliner/d-6061765/sedap-nikmat-nasi-uduk-ungu-ikon-kota-sukabumi-unik-enak',
+      'https://bubuh.id/stories/restoran-mamih-ungu-sukabumi-tempat-nongkrong-ngopi-makan-di-sukabumi'
+    ],
+    diverifikasi: '2026-12-07'
   }
 ]
 
@@ -223,44 +220,104 @@ export const HALO_JURNAL_GUIDE = {
 }
 
 /**
- * Helper untuk mencari wawasan lokal yang paling relevan dengan pertanyaan pengunjung
+ * Helper untuk mencari wawasan lokal Sukabumi yang relevan dengan pertanyaan pengunjung.
  */
 export function findRelevantSukabumiKnowledge(userQuery: string): string {
   const query = userQuery.toLowerCase()
   const relevantNotes: string[] = []
 
-  // 1. Cek kafe & kedai kopi
-  const mentionedCafes = SUKABUMI_CAFES.filter(cafe => 
-    query.includes(cafe.name.toLowerCase()) || 
-    (query.includes(cafe.area.toLowerCase()) && (query.includes('kopi') || query.includes('kafe') || query.includes('cafe') || query.includes('nongkrong')))
-  )
+  // Kata kunci terkait kopi/kafe dan area perkotaan
+  const isCafeIntent =
+    query.includes('kopi') ||
+    query.includes('ngopi') ||
+    query.includes('kafe') ||
+    query.includes('cafe') ||
+    query.includes('nongkrong')
+  const isCityQuery =
+    query.includes('kota') ||
+    query.includes('pusat kota') ||
+    query.includes('perkotaan')
+
+  // 1. Cek kafe & kedai kopi yang cocok nama, merek, area, atau pertanyaan area perkotaan
+  const mentionedCafes = SUKABUMI_CAFES.filter((cafe) => {
+    const nameLower = cafe.name.toLowerCase()
+    const areaLower = cafe.area.toLowerCase()
+
+    const matchName =
+      query.includes(nameLower) ||
+      (query.includes('mokopi') && nameLower.includes('mokopi')) ||
+      (query.includes('habit') && nameLower.includes('habit'))
+
+    const matchArea =
+      isCafeIntent &&
+      ((query.includes('selabintana') && areaLower.includes('selabintana')) ||
+        (isCityQuery &&
+          (areaLower.includes('perkotaan') || areaLower.includes('pusat kota'))))
+
+    return matchName || matchArea
+  })
 
   if (mentionedCafes.length > 0) {
-    relevantNotes.push('Referensi Kafe Terverifikasi:\n' + mentionedCafes.map(c => 
-      `- ${c.name} (${c.area}): ${c.concept}. Menu/Highlight: ${c.highlights}`
-    ).join('\n'))
-  }
-
-  // Khusus penegasan Mokopi
-  if (query.includes('mokopi') && (query.includes('cikole') || query.includes('selabintana'))) {
-    relevantNotes.push('Fakta Tegas: Mokopi Sukabumi TIDAK BERADA di Cikole atau Selabintana. Mokopi berlokasi di area pusat perkotaan (Jl. Bhayangkara dan sekitarnya). Di Cikole yang ada adalah Habit Coffee, Kopi D\'Cikole, Selabintana Coffee, Kopi Nako Kebon Jati.')
+    relevantNotes.push(
+      'Referensi Kafe di Sukabumi:\n' +
+        mentionedCafes
+          .map(
+            (c) =>
+              `- ${c.name} (${c.area}): ${c.addressOrZone} ${c.concept} Highlight: ${c.highlights}`
+          )
+          .join('\n')
+    )
   }
 
   // 2. Cek kuliner legendaris
-  const mentionedCulinary = SUKABUMI_CULINARY.filter(item =>
-    query.includes(item.name.toLowerCase().split(' ')[0]) ||
-    (query.includes('kuliner') || query.includes('makan') || query.includes('oleh-oleh') || query.includes('enak'))
+  const isCulinaryIntent =
+    query.includes('kuliner') ||
+    query.includes('makan') ||
+    query.includes('oleh-oleh') ||
+    query.includes('enak') ||
+    query.includes('malam') ||
+    query.includes('mochi') ||
+    query.includes('bubur') ||
+    query.includes('sekoteng') ||
+    query.includes('bandros') ||
+    query.includes('sunda')
+
+  const mentionedCulinary = SUKABUMI_CULINARY.filter(
+    (item) =>
+      query.includes(item.name.toLowerCase().split(' ')[0]) ||
+      query.includes('kuliner') ||
+      query.includes('makan') ||
+      query.includes('oleh-oleh') ||
+      query.includes('enak')
   )
 
-  if (mentionedCulinary.length > 0 && (query.includes('kuliner') || query.includes('makan') || query.includes('mochi') || query.includes('bubur') || query.includes('sekoteng') || query.includes('sunda'))) {
-    relevantNotes.push('Referensi Kuliner Legendaris Sukabumi Terverifikasi:\n' + mentionedCulinary.slice(0, 4).map(cul =>
-      `- ${cul.name} (${cul.location}): ${cul.description}`
-    ).join('\n'))
+  if (mentionedCulinary.length > 0 && isCulinaryIntent) {
+    relevantNotes.push(
+      'Referensi Kuliner Sukabumi:\n' +
+        mentionedCulinary
+          .slice(0, 5)
+          .map((cul) => `- ${cul.name} (${cul.location}): ${cul.description}`)
+          .join('\n')
+    )
   }
 
   // 3. Cek pengaduan Hallo Jurnal
-  if (query.includes('lapor') || query.includes('aduan') || query.includes('rusak') || query.includes('jalan') || query.includes('sampah') || query.includes('lampu') || query.includes('pju')) {
-    relevantNotes.push('Panduan Resmi Hallo Jurnal:\n- Akses lapor: ' + HALO_JURNAL_GUIDE.laporUrl + '\n- Akses cek status: ' + HALO_JURNAL_GUIDE.statusUrl + '\n- Syarat: Foto bukti lapangan, lokasi kecamatan jelas, dan judul aduan.')
+  if (
+    query.includes('lapor') ||
+    query.includes('aduan') ||
+    query.includes('rusak') ||
+    query.includes('jalan') ||
+    query.includes('sampah') ||
+    query.includes('lampu') ||
+    query.includes('pju')
+  ) {
+    relevantNotes.push(
+      'Panduan Resmi Hallo Jurnal:\n- Akses lapor: ' +
+        HALO_JURNAL_GUIDE.laporUrl +
+        '\n- Akses cek status: ' +
+        HALO_JURNAL_GUIDE.statusUrl +
+        '\n- Syarat: Foto bukti lapangan, lokasi kecamatan jelas, dan judul aduan.'
+    )
   }
 
   return relevantNotes.join('\n\n')

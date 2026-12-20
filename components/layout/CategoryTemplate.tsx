@@ -194,10 +194,10 @@ export const CategoryTemplate: React.FC<CategoryTemplateProps> = ({
 
     syncArticles();
 
-    // 2. Fetch fresh dari API articles
+    // 2. Fetch dari API articles hanya jika SSR/ISR initialArticles kosong
     const fetchLatest = async () => {
       try {
-        const res = await fetch('/api/articles', { cache: 'no-store' });
+        const res = await fetch('/api/articles');
         if (res.ok) {
           const json = await res.json();
           if (json.success && Array.isArray(json.data)) {
@@ -212,7 +212,9 @@ export const CategoryTemplate: React.FC<CategoryTemplateProps> = ({
       } catch {}
     };
 
-    fetchLatest();
+    if (!initialArticles || initialArticles.length === 0) {
+      fetchLatest();
+    }
 
     // 3. Listener event storage & focus agar sinkron seketika saat admin terbitkan berita
     window.addEventListener('storage', syncArticles);

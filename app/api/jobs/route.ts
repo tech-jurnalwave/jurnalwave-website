@@ -18,11 +18,18 @@ export async function GET(req: NextRequest) {
         orderBy: { createdAt: 'desc' },
       });
       const finalJobs = dbJobs.length > 0 ? dbJobs.map(formatJobFromDb) : [];
-      return NextResponse.json({
-        success: true,
-        count: finalJobs.length,
-        data: finalJobs,
-      });
+      return NextResponse.json(
+        {
+          success: true,
+          count: finalJobs.length,
+          data: finalJobs,
+        },
+        {
+          headers: {
+            'Cache-Control': 'no-store, must-revalidate',
+          },
+        }
+      );
     }
 
     const jobs = await fetchJobs();
@@ -30,7 +37,7 @@ export async function GET(req: NextRequest) {
       { success: true, count: jobs.length, data: jobs },
       {
         headers: {
-          'Cache-Control': 'no-store, must-revalidate',
+          'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
         },
       }
     );
