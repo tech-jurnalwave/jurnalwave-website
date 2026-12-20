@@ -51,6 +51,17 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/admin',
+    '/admin/:path*',
+    '/redaksi',
+    '/redaksi/:path*',
+    '/superadmin-auth',
+    '/superadmin-auth/:path*',
+    '/halo-jurnal/admin',
+    '/halo-jurnal/admin/:path*',
+    '/jurnal-central',
+    '/jurnal-central/:path*',
+    '/:segment((?!api|_next)[^/]+)/admin',
+    '/:segment((?!api|_next)[^/]+)/admin/:path*',
   ],
 }

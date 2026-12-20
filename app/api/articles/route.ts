@@ -157,7 +157,7 @@ export async function GET(request: NextRequest) {
         data: serverArticlesCache.data,
       }, {
         headers: {
-          'Cache-Control': 'no-store, must-revalidate',
+          'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
         },
       })
     }
@@ -193,7 +193,16 @@ export async function GET(request: NextRequest) {
                 : 'Artikel ini belum ditayangkan untuk publik.'
               return NextResponse.json({ success: false, message: msg }, { status: 404 })
             }
-            return NextResponse.json({ success: true, data: mapArticleFromDb(article) })
+            return NextResponse.json(
+              { success: true, data: mapArticleFromDb(article) },
+              {
+                headers: {
+                  'Cache-Control': isAdmin
+                    ? 'no-store, must-revalidate'
+                    : 'public, s-maxage=60, stale-while-revalidate=300',
+                },
+              }
+            )
           }
         } catch (dbErr: any) {
           lastArticlesDbFailureTimestamp = Date.now()
@@ -294,11 +303,20 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    return NextResponse.json({
-      success: true,
-      source: 'database',
-      data: mapped,
-    })
+    return NextResponse.json(
+      {
+        success: true,
+        source: 'database',
+        data: mapped,
+      },
+      {
+        headers: {
+          'Cache-Control': isAdmin
+            ? 'no-store, must-revalidate'
+            : 'public, s-maxage=60, stale-while-revalidate=300',
+        },
+      }
+    )
   } catch (error: any) {
     lastArticlesDbFailureTimestamp = Date.now()
     console.warn('API Articles GET notice (using fallback):', error?.message || error)
@@ -466,8 +484,13 @@ export async function POST(request: NextRequest) {
     try {
       revalidatePath('/')
       revalidatePath('/berita')
+      revalidatePath('/artikel')
       revalidatePath(`/artikel/${slug}`)
-      if (rawCategory) revalidatePath(`/${rawCategory}`)
+      if (rawCategory) {
+        revalidatePath(`/${rawCategory}`)
+        revalidatePath(`/kategori/${rawCategory}`)
+        if (rawCategory === 'sport') revalidatePath('/sport-esport')
+      }
     } catch (e) {
       console.warn('revalidatePath notice:', e)
     }
@@ -605,8 +628,13 @@ export async function PUT(request: NextRequest) {
     try {
       revalidatePath('/')
       revalidatePath('/berita')
+      revalidatePath('/artikel')
       if (updated.slug) revalidatePath(`/artikel/${updated.slug}`)
-      if (updated.category) revalidatePath(`/${updated.category}`)
+      if (updated.category) {
+        revalidatePath(`/${updated.category}`)
+        revalidatePath(`/kategori/${updated.category}`)
+        if (updated.category === 'sport') revalidatePath('/sport-esport')
+      }
     } catch (e) {
       console.warn('revalidatePath notice:', e)
     }
@@ -681,8 +709,13 @@ export async function DELETE(request: NextRequest) {
     try {
       revalidatePath('/')
       revalidatePath('/berita')
+      revalidatePath('/artikel')
       if (deleted.slug) revalidatePath(`/artikel/${deleted.slug}`)
-      if (deleted.category) revalidatePath(`/${deleted.category}`)
+      if (deleted.category) {
+        revalidatePath(`/${deleted.category}`)
+        revalidatePath(`/kategori/${deleted.category}`)
+        if (deleted.category === 'sport') revalidatePath('/sport-esport')
+      }
     } catch (e) {
       console.warn('revalidatePath notice:', e)
     }

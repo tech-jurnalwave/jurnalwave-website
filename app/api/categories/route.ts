@@ -10,16 +10,30 @@ export const revalidate = 0
 export async function GET() {
   try {
     const categories = await getArticleCategoriesFromDb()
-    return NextResponse.json({
-      success: true,
-      data: categories,
-    })
+    return NextResponse.json(
+      {
+        success: true,
+        data: categories,
+      },
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
+        },
+      }
+    )
   } catch (err) {
     console.error('Error GET /api/categories:', err)
-    return NextResponse.json({
-      success: true,
-      data: getArticleCategories(),
-    })
+    return NextResponse.json(
+      {
+        success: true,
+        data: getArticleCategories(),
+      },
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
+        },
+      }
+    )
   }
 }
 

@@ -1,10 +1,8 @@
-﻿import type { Metadata } from 'next';
+import type { Metadata } from 'next';
 import { LokerClient } from './LokerClient';
-import { fetchArticles } from '@/lib/wordpress';
 import { fetchJobs } from '@/lib/jobs';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+export const revalidate = 120;
 
 export const metadata: Metadata = {
   title: 'Lowongan Kerja Sukabumi',
@@ -16,9 +14,6 @@ export const metadata: Metadata = {
 };
 
 export default async function LokerPage() {
-  const [articles, jobs] = await Promise.all([
-    fetchArticles(),
-    fetchJobs(),
-  ]);
-  return <LokerClient articles={articles} initialJobs={jobs} />;
+  const jobs = await fetchJobs();
+  return <LokerClient initialJobs={jobs} />;
 }

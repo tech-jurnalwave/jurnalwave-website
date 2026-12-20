@@ -37,26 +37,36 @@ export function BeritaClient({ initialArticles = [] }: BeritaClientProps) {
     };
 
     // Muat seketika
-    syncArticles();
+    if (initialArticles && initialArticles.length > 0) {
+      const published = initialArticles.filter((a: Article) => !a.status || a.status === 'published');
+      setArticles(published);
+      if (typeof window !== 'undefined') {
+        try {
+          localStorage.setItem('jurnal_wave_articles', JSON.stringify(published));
+        } catch {}
+      }
+    } else {
+      syncArticles();
 
-    // 2. Background Sync: Ambil SEMUA artikel dari server (bukan filter berita saja)
-    fetch('/api/articles', { cache: 'no-store' })
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP error ${res.status}`);
-        return res.json();
-      })
-      .then((json) => {
-        if (json.success && Array.isArray(json.data)) {
-          const published = json.data.filter((a: Article) => !a.status || a.status === 'published');
-          setArticles(published);
-          if (typeof window !== 'undefined') {
-            localStorage.setItem('jurnal_wave_articles', JSON.stringify(published));
+      // 2. Fallback Sync: Ambil artikel dari server hanya jika SSR/ISR kosong
+      fetch('/api/articles')
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP error ${res.status}`);
+          return res.json();
+        })
+        .then((json) => {
+          if (json.success && Array.isArray(json.data)) {
+            const published = json.data.filter((a: Article) => !a.status || a.status === 'published');
+            setArticles(published);
+            if (typeof window !== 'undefined') {
+              localStorage.setItem('jurnal_wave_articles', JSON.stringify(published));
+            }
           }
-        }
-      })
-      .catch((err) => {
-        console.warn('Background sync berita notice:', err);
-      });
+        })
+        .catch((err) => {
+          console.warn('Background sync berita notice:', err);
+        });
+    }
 
     window.addEventListener('storage', syncArticles);
     window.addEventListener('focus', syncArticles);

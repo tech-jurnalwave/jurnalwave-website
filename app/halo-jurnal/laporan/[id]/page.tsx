@@ -179,6 +179,47 @@ export default function HaloJurnalLaporanDetailPage() {
     }
   }, [id, report, user])
 
+  const currentUserId = user?.id
+  const currentUserEmail = (user?.email || '').toLowerCase().trim()
+  const currentUserPhone = (user?.phone || user?.phone_number || '').replace(/\D/g, '')
+
+  const reportUserId = report?.user_id || report?.userId
+  const reportEmail = (report?.email || report?.user_email || report?.pelapor_email || report?.pelaporEmail || '').toLowerCase().trim()
+  const reportPhone = (report?.telepon || report?.phone || report?.pelaporPhone || report?.citizenPhone || '').replace(/\D/g, '')
+
+  const normalizePhone = (p?: string) => {
+    if (!p) return ''
+    let cleaned = p.replace(/\D/g, '')
+    if (cleaned.startsWith('62')) cleaned = '0' + cleaned.slice(2)
+    return cleaned
+  }
+  const normUserPhone = normalizePhone(currentUserPhone)
+  const normReportPhone = normalizePhone(reportPhone)
+
+  const isUserIdMatch = Boolean(currentUserId && reportUserId && String(reportUserId) === String(currentUserId))
+  const isEmailMatch = Boolean(
+    currentUserEmail && reportEmail && (
+      currentUserEmail === reportEmail ||
+      (normUserPhone && (
+        reportEmail === `${normUserPhone}@warga.jurnalwave.id` ||
+        reportEmail === `62${normUserPhone.slice(1)}@warga.jurnalwave.id`
+      ))
+    )
+  )
+  const isPhoneMatch = Boolean(normUserPhone && normReportPhone && normUserPhone === normReportPhone)
+
+  // Pengguna HANYA diizinkan mengakses chat jika terbukti sah pemilik aduan ini atau Admin Redaksi
+  const isAuthor = Boolean(
+    report && (
+      isUserIdMatch ||
+      isEmailMatch ||
+      isPhoneMatch ||
+      isLocalAuthor
+    )
+  )
+  const isAdmin = Boolean(user && (user.role === 'admin' || user.email?.toLowerCase().includes('admin')))
+  const canAccessChat = Boolean(isAuthor || isAdmin)
+
   useEffect(() => {
     if (typeof window !== 'undefined') {
       window.scrollTo(0, 0)
@@ -192,7 +233,6 @@ export default function HaloJurnalLaporanDetailPage() {
     }
     if (id) {
       fetchReportDetail()
-      fetchChatMessages()
     }
   }, [id])
 
@@ -378,8 +418,10 @@ export default function HaloJurnalLaporanDetailPage() {
     })
   }
 
-  // Polling chat otomatis dan sinkronisasi real-time BroadcastChannel
+  // Polling chat otomatis dan sinkronisasi real-time BroadcastChannel (khusus pemilik aduan / admin, jeda saat tab tidak aktif)
   useEffect(() => {
+    if (!canAccessChat) return
+
     fetchChatMessages()
 
     let broadcastChannel: BroadcastChannel | null = null
@@ -393,8 +435,9 @@ export default function HaloJurnalLaporanDetailPage() {
     } catch {}
 
     const interval = setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return
       fetchChatMessages()
-    }, 2500)
+    }, 10000)
 
     const handleStorageChange = (e: StorageEvent) => {
       const ticketNum = report?.nomor_tiket || report?.ticket_number || report?.ticketNumber || id
@@ -407,19 +450,27 @@ export default function HaloJurnalLaporanDetailPage() {
       }
     }
 
+    const handleVisibilityChange = () => {
+      if (typeof document !== 'undefined' && !document.hidden) {
+        fetchChatMessages()
+      }
+    }
+
     window.addEventListener('storage', handleStorageChange)
     window.addEventListener('focus', fetchChatMessages)
+    document.addEventListener('visibilitychange', handleVisibilityChange)
     return () => {
       clearInterval(interval)
       window.removeEventListener('storage', handleStorageChange)
       window.removeEventListener('focus', fetchChatMessages)
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
       if (broadcastChannel) {
         try {
           broadcastChannel.close()
         } catch {}
       }
     }
-  }, [id, report?.nomor_tiket, report?.ticketNumber])
+  }, [canAccessChat, report?.id, report?.nomor_tiket, report?.ticketNumber, id])
 
   const fetchReportDetail = async () => {
     if (!hasLoadedReportRef.current) {
@@ -878,46 +929,6 @@ export default function HaloJurnalLaporanDetailPage() {
     )
   }
 
-  const currentUserId = user?.id
-  const currentUserEmail = (user?.email || '').toLowerCase().trim()
-  const currentUserPhone = (user?.phone || user?.phone_number || '').replace(/\D/g, '')
-
-  const reportUserId = report?.user_id || report?.userId
-  const reportEmail = (report?.email || report?.user_email || report?.pelapor_email || report?.pelaporEmail || '').toLowerCase().trim()
-  const reportPhone = (report?.telepon || report?.phone || report?.pelaporPhone || report?.citizenPhone || '').replace(/\D/g, '')
-
-  const normalizePhone = (p?: string) => {
-    if (!p) return ''
-    let cleaned = p.replace(/\D/g, '')
-    if (cleaned.startsWith('62')) cleaned = '0' + cleaned.slice(2)
-    return cleaned
-  }
-  const normUserPhone = normalizePhone(currentUserPhone)
-  const normReportPhone = normalizePhone(reportPhone)
-
-  const isUserIdMatch = Boolean(currentUserId && reportUserId && String(reportUserId) === String(currentUserId))
-  const isEmailMatch = Boolean(
-    currentUserEmail && reportEmail && (
-      currentUserEmail === reportEmail ||
-      (normUserPhone && (
-        reportEmail === `${normUserPhone}@warga.jurnalwave.id` ||
-        reportEmail === `62${normUserPhone.slice(1)}@warga.jurnalwave.id`
-      ))
-    )
-  )
-  const isPhoneMatch = Boolean(normUserPhone && normReportPhone && normUserPhone === normReportPhone)
-
-  // Pengguna HANYA diizinkan mengakses chat jika terbukti sah pemilik aduan ini atau Admin Redaksi
-  const isAuthor = Boolean(
-    report && (
-      isUserIdMatch ||
-      isEmailMatch ||
-      isPhoneMatch ||
-      isLocalAuthor
-    )
-  )
-  const isAdmin = Boolean(user && (user.role === 'admin' || user.email?.toLowerCase().includes('admin')))
-  const canAccessChat = Boolean(isAuthor || isAdmin)
   const isInspirasi = Boolean(
     report && (
       (report.jenis || '').toLowerCase() === 'inspirasi' ||

@@ -250,13 +250,22 @@ export default function AdminDetailLaporanPage() {
     window.addEventListener('focus', handleStorageChange)
 
     const pollInterval = setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return
       syncChatMessages()
-    }, 3000)
+    }, 10000)
+
+    const handleVisibilityChange = () => {
+      if (typeof document !== 'undefined' && !document.hidden) {
+        syncChatMessages()
+      }
+    }
+    document.addEventListener('visibilitychange', handleVisibilityChange)
 
     return () => {
       clearInterval(pollInterval)
       window.removeEventListener('storage', handleStorageChange)
       window.removeEventListener('focus', handleStorageChange)
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
     }
   }, [report?.id, report?.nomor_tiket, id])
 

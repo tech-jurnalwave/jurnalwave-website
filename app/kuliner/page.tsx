@@ -3,8 +3,7 @@ import { CategoryTemplate } from '@/components/layout/CategoryTemplate';
 import { fetchArticles } from '@/lib/wordpress';
 import { getCategoryLabelFromDb } from '@/lib/categories.server';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+export const revalidate = 120;
 
 export async function generateMetadata(): Promise<Metadata> {
   const categoryLabel = await getCategoryLabelFromDb('kuliner');
